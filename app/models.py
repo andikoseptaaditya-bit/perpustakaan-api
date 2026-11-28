@@ -49,3 +49,41 @@ class ItemPerpustakaan:
             "tahun": self.__tahun,
             "tersedia": self.__tersedia,
         }
+
+class Buku(ItemPerpustakaan):               # INHERITANCE
+    def __init__(self, id_item, judul, tahun, penulis):
+        super().__init__(id_item, judul, tahun)   # panggil constructor induk
+        self.__penulis = penulis
+
+    @property
+    def penulis(self):
+        return self.__penulis
+
+    def jenis(self):                        # override
+        return "buku"
+
+    def to_dict(self):
+        data = super().to_dict()
+        data["penulis"] = self.__penulis
+        return data
+
+
+class Majalah(ItemPerpustakaan):
+    def __init__(self, id_item, judul, tahun, edisi):
+        super().__init__(id_item, judul, tahun)
+        self.__edisi = edisi
+
+    @property
+    def edisi(self):
+        return self.__edisi
+
+    def jenis(self):
+        return "majalah"
+
+    def hitung_denda(self, hari_terlambat): # POLYMORPHISM: override
+        return max(hari_terlambat, 0) * 500
+
+    def to_dict(self):
+        data = super().to_dict()
+        data["edisi"] = self.__edisi
+        return data
