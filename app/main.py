@@ -22,6 +22,11 @@ def angka_bulat(nilai):
 
 @app.get("/")
 def beranda():
+    return app.send_static_file("index.html")
+
+
+@app.get("/api/status")
+def status_api():
     return jsonify({"pesan": "API Perpustakaan Mini berjalan", "status": 200})
 
 

@@ -20,7 +20,17 @@ class TestOOP(unittest.TestCase):
 class TestAPI(unittest.TestCase):
     def setUp(self):
         main.perpus = Perpustakaan()          # data bersih sebelum tiap tes
-        self.c = main.app.test_client()       # client tiruan, tanpa server
+        self.c = main.app.test_client() 
+        
+    def test_halaman_web(self):
+        r = self.c.get("/")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("Perpustakaan Mini", r.get_data(as_text=True))
+
+    def test_status_api(self):
+        r = self.c.get("/api/status")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.get_json()["status"], 200) 
 
     def test_tambah_dan_list(self):
         r = self.c.post("/items", json={"jenis": "buku", "judul": "Python",
