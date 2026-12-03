@@ -5,7 +5,7 @@
 > **Kelas:** 7 c
 > **kelompok kompre:** 3
 > **Repositori GitHub:** https://github.com/andikoseptaaditya-bit/perpustakaan-api
-> **Video Tutorial (Google Drive):** https://drive.google.com/drive/folders/1EUf6q2AxXn9Kvali-b00OhgoPXOwCH9-?usp=sharing
+> **Video Tutorial (Google Drive):** https://drive.google.com/drive/folders/1nnIqQ7kpO90FT6q1zJuptGFLJA-xIzRs?usp=sharing
 
 ## Deskripsi
 
